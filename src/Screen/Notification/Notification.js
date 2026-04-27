@@ -1,0 +1,326 @@
+import { Pressable, StatusBar, StyleSheet, Text, View } from 'react-native'
+import React from 'react'
+import Icon from 'react-native-vector-icons/AntDesign'
+import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
+
+import Icom from 'react-native-vector-icons/AntDesign';
+import Icom1 from 'react-native-vector-icons/Entypo';
+import Icom2 from 'react-native-vector-icons/FontAwesome';
+import Icom3 from 'react-native-vector-icons/MaterialIcons';
+import Icom4 from 'react-native-vector-icons/Feather';
+import Icom5 from 'react-native-vector-icons/MaterialCommunityIcons';
+import { useNavigation } from '@react-navigation/native';
+
+const Notification = () => {
+    const navigation = useNavigation()
+
+    return (
+        <View style={styles.total_containerrrr}>
+            <StatusBar backgroundColor={"#0193FD"} barStyle={"light-content"}>
+            </StatusBar>
+            <View style={styles.headercon}>
+                <Pressable onPress={() => navigation.goBack()}>
+                    <View>
+                        <Icon name="arrowleft" style={styles.arrow_iconsss} />
+                    </View>
+                </Pressable>
+                <View><Text style={styles.settingcontent}>Notifications</Text></View>
+            </View>
+            <View>
+                <View style={styles.navpart2}>
+                    <Text style={styles.watchvideo}>Watch Help Videos</Text>
+                    <Text style={styles.learntouse}>Learn to use the app through our videos</Text>
+                </View>
+            </View>
+            {/* body */}
+
+            <View style={styles.bodyPart}>
+                <View style={styles.SubContainer}>
+                    <View style={styles.subpart1}>
+                        <View style={styles.box1}>
+                            <View>
+                                <Text style={styles.batch}>What is the Notification?</Text>
+                            </View>
+                            <View style={styles.middleLine}></View>
+
+                            <View style={styles.videoo}>
+                                <Icom name="play" style={styles.playicon} />
+                                <Text style={styles.wtVideo}>watch Video</Text>
+                            </View>
+                        </View>
+                        <View style={styles.box2}>
+                            <View>
+                                <Text style={styles.batch}>How to send a Notification ?</Text>
+                            </View>
+                            <View style={styles.middleLine}></View>
+
+                            <View style={styles.videoo}>
+                                <Icom name="play" style={styles.playicon} />
+                                <Text style={styles.wtVideo}>watch Video</Text>
+                            </View>
+                        </View>
+                    </View>
+                </View>
+                <View style={styles.SubContainer1}>
+                    <View style={styles.textpart}>
+                        <Text style={styles.firstbatch}>It's a bit lonely around here !</Text>
+                        <Text style={styles.createbatch}>Keep your students informed by
+                            sending then the  lastest information
+                        </Text>
+                    </View>
+                    <Pressable onPress={() => navigation.navigate('add_Notification')}>
+                        <View style={styles.btnContainer}>
+                            <Text style={styles.batchtext}>Send a notification</Text>
+                        </View>
+                    </Pressable>
+                </View>
+                <View style={styles.SubContainer3}>
+                    <Pressable onPress={() => navigation.navigate('add_Notification')}>
+                        <View style={styles.plusiconContainerr}>
+                            <Icom1 name="plus" style={styles.plusicon} />
+                        </View>
+                    </Pressable>
+                </View>
+            </View>
+        </View>
+
+
+    )
+}
+
+export default Notification
+
+const styles = StyleSheet.create({
+    total_containerrrr: {
+        height: "100%",
+        width: "100%",
+        backgroundColor: "#ffff"
+    },
+    headercon: {
+        height: responsiveHeight(7),
+        width: responsiveWidth(100),
+        backgroundColor: "#0193FD",
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 15,
+        paddingLeft: responsiveWidth(4)
+
+    },
+    arrow_iconsss: {
+        color: "#fff",
+        fontSize: responsiveFontSize(2.5),
+        fontWeight: "500"
+    },
+    settingcontent: {
+        color: "#fff",
+        fontSize: responsiveFontSize(2.3),
+        fontWeight: '500'
+    },
+    MainVideoPage: {
+        height: '100%',
+        width: '100%',
+    },
+    NavVideoPage: {
+        height: responsiveHeight(16),
+        flexDirection: 'column',
+        padding: responsiveWidth(5),
+        backgroundColor: '#fff',
+    },
+    navpart1: {
+        borderWidth: 2,
+        width: '100%',
+        height: responsiveHeight(6),
+        backgroundColor: '#00bdff',
+        borderColor: '#00bdff',
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    navpart2: {
+        marginTop: responsiveHeight(1),
+        width: '100%',
+        height: responsiveHeight(8),
+        borderColor: '#8a8a5c',
+        borderBottomWidth: 1,
+        flexDirection: 'column',
+        justifyContent: 'space-around',
+        padding: responsiveWidth(1.5),
+        paddingLeft: responsiveWidth(3),
+    },
+    nav1container: {
+        flexDirection: "row",
+        width: responsiveWidth(84),
+        height: responsiveHeight(5),
+        alignItems: "center",
+        justifyContent: 'space-between'
+    },
+    watchvideo: {
+        fontSize: responsiveFontSize(2),
+        color: '#000'
+    },
+    learntouse: {
+        fontSize: responsiveFontSize(1.5),
+        color: '#000'
+    },
+
+    menuuicon: {
+        fontSize: responsiveFontSize(4),
+        color: '#e6faff'
+    },
+    bellicon: {
+        color: '#e6faff',
+        fontSize: responsiveFontSize(3),
+
+    },
+    container1: {
+        flexDirection: 'row',
+        alignItems: "center",
+        gap: 10,
+    },
+    welcome: {
+        fontWeight: '600',
+        fontSize: responsiveFontSize(2.4),
+        color: '#000'
+    },
+    namee: {
+        fontWeight: '600',
+        fontSize: responsiveFontSize(2.4),
+        color: '#e6faff'
+    },
+    SubContainer: {
+
+        width: '100%',
+        height: responsiveHeight(25),
+        borderColor: '#d6d6c2',
+        borderBottomWidth: 1,
+        padding: responsiveWidth(2),
+        flexDirection: 'column',
+    },
+    SubContainer1: {
+        width: '100%',
+        height: responsiveHeight(40),
+        padding: responsiveWidth(2),
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 40
+    },
+    textpart: {
+        gap: 10,
+    },
+    subpart1: {
+        height: '100%',
+        marginTop: responsiveHeight(2),
+        flexDirection: 'row',
+        justifyContent: 'space-evenly'
+    },
+    box1: {
+        borderWidth: 1,
+        width: responsiveWidth(43),
+        height: responsiveHeight(20),
+        borderRadius: 8,
+        flexDirection: 'column',
+        justifyContent: 'space-evenly',
+        backgroundColor: '#ff751a',
+        borderColor: "#ff751a",
+        padding: responsiveWidth(1.5)
+    },
+    box2: {
+        borderWidth: 1,
+        width: responsiveWidth(43),
+        height: responsiveHeight(20),
+        borderRadius: 8,
+        flexDirection: 'column',
+        justifyContent: 'space-evenly',
+        backgroundColor: '#00bdff',
+        borderColor: '#00bdff',
+        padding: responsiveWidth(1.5)
+    },
+    videoo: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 5,
+    },
+    middleLine: {
+        borderWidth: 1,
+        width: responsiveWidth(37),
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderColor: '#fff',
+        height: responsiveHeight(0.2),
+        backgroundColor: '#FFF'
+    },
+
+    batch: {
+        color: '#fff',
+        fontSize: responsiveFontSize(2.1)
+    },
+    playicon: {
+        fontSize: responsiveFontSize(2)
+    },
+    wtVideo: {
+        fontSize: responsiveFontSize(1.9),
+        color: "#fff"
+    },
+    subpart2: {
+        borderWidth: 2,
+    },
+    btnContainer: {
+        marginTop: responsiveHeight(3),
+        borderWidth: 2,
+        width: responsiveWidth(80),
+        height: responsiveHeight(5),
+        justifyContent: 'center',
+        borderRadius: 5,
+        backgroundColor: '#00bdff',
+        borderColor: '#00bdff',
+    },
+    batchtext: {
+        textAlign: 'center',
+        fontSize: responsiveFontSize(1.8),
+        color: '#fff',
+        fontWeight: "500"
+
+    },
+    firstbatch: {
+        fontSize: responsiveFontSize(2.3),
+        fontWeight: "600",
+        color: '#000',
+        textAlign: "center",
+    },
+    createbatch: {
+        fontSize: responsiveFontSize(1.8),
+        color: "#000",
+        textAlign: "center",
+        fontWeight: "300"
+    },
+    bodyPart: {
+        height: responsiveHeight(100),
+        width: '100%',
+        backgroundColor: '#fff'
+    },
+    SubContainer3: {
+        height: responsiveHeight(18),
+        justifyContent: 'flex-end',
+        alignItems: 'flex-end',
+        padding: responsiveWidth(3)
+    },
+    plusiconContainerr: {
+        borderWidth: 2,
+        width: responsiveWidth(10),
+        height: responsiveHeight(5),
+        justifyContent: 'flex-end',
+        alignItems: 'flex-end',
+        borderRadius: 100,
+        backgroundColor: '#00bdff',
+        borderColor: '#00bdff',
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    plusicon: {
+        fontSize: responsiveFontSize(3),
+        color: '#e6faff',
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+})
